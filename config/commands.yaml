@@ -1,0 +1,78 @@
+commands:
+  lock:
+    description: "Lock screen"
+    type: "shell"
+    command: ["osascript", "-e", "tell application \"System Events\" to keystroke \"q\" using {command down, control down}"]
+  screenshot:
+    description: "Take screenshot"
+    type: "shell"
+    command: ["screencapture", "/tmp/screenshot.png"]
+    send_file: "/tmp/screenshot.png"
+  open:
+    description: "Open URL in browser"
+    type: "shell"
+    command: ["open", "{arg}"]
+    arg_required: true
+    arg_name: "url"
+  app:
+    description: "Open/focus application"
+    type: "shell"
+    command: ["open", "-a", "{arg}"]
+    arg_required: true
+    arg_name: "name"
+  kill:
+    description: "Force quit application"
+    type: "shell"
+    command: ["pkill", "-f", "{arg}"]
+    arg_required: true
+    arg_name: "name"
+    confirm: true
+  volume:
+    description: "Set volume (0-100)"
+    type: "shell"
+    command: ["osascript", "-e", "set volume output volume {arg}"]
+    arg_required: true
+    arg_name: "level"
+  battery:
+    description: "Battery & power status"
+    type: "shell"
+    command: ["pmset", "-g", "batt"]
+  ip:
+    description: "Show IP address"
+    type: "shell"
+    command: ["ipconfig", "getifaddr", "en0"]
+  uptime:
+    description: "System uptime"
+    type: "shell"
+    command: ["uptime"]
+  disk:
+    description: "Disk usage"
+    type: "shell"
+    command: ["df", "-h", "/"]
+  sleep:
+    description: "Sleep Mac"
+    type: "shell"
+    command: ["pmset", "sleepnow"]
+    confirm: true
+  say:
+    description: "Text-to-speech"
+    type: "shell"
+    command: ["say", "{arg}"]
+    arg_required: true
+    arg_name: "text"
+  notify:
+    description: "Show macOS notification"
+    type: "osascript"
+    command: ["osascript", "-e", "display notification \"{arg}\" with title \"Telegram Remote\""]
+    arg_required: true
+    arg_name: "text"
+  brightness:
+    description: "Set brightness (0-100)"
+    type: "shell"
+    command: ["brightness", "{arg}"]
+    arg_required: true
+    arg_name: "level"
+  wake:
+    description: "Wake Mac (requires pmset schedule)"
+    type: "shell"
+    command: ["caffeinate", "-u", "-t", "1"]
